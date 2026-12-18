@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "production-agent-loop"
+version = "0.1.0"
+description = "1% Better Systems Engineering: Building a crash-safe, governed agent runtime starting from a 60-line pure-Python loop and layering one production invariant per week."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Lyndon Carlson" }]
+keywords = [
+    "agents",
+    "llm",
+    "systems-engineering",
+    "python",
+    "state-machine",
+    "reliability",
+    "architecture",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/lyncar98/production-agent-loop"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
