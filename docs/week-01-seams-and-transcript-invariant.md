@@ -214,7 +214,7 @@ pytest -q
 
 You will watch the baseline resolve a multi-step customer billing lookup, survive a mid-batch `TimeoutError` across parallel tool calls without corrupting `tool_call_id` pairing, and catch an artificially corrupted transcript before it ever hits an upstream API.
 
-And yet, if you deployed `src/agent_loop/core.py` (`tag: week-01`) to production tonight, **seven subtle bugs** are still waiting inside it:
+And yet, if you deployed [`src/agent_loop/core.py`](../src/agent_loop/core.py) (`tag: week-01`) to production tonight, **seven subtle bugs** are still waiting inside it:
 
 1. **Unbounded `while True` and broken clock math (Week 2):** There is no step ceiling, runtime cap, or token budget — and if you implement timeouts with `time.time()` or count only uncached `input_tokens`, NTP clock steps and prompt caching will fool both guards.
 2. **Ad-hoc tool authorization and leaky rate limits (Week 3):** Every registered tool is unconditionally callable at infinite frequency. Next we add a totally ordered policy pipeline (`grant -> deny -> rate_limit -> guardrail -> ask`) and a 15-line `collections.deque` sliding-window rate limiter running in amortized $O(1)$ time.
@@ -234,6 +234,6 @@ Before you add complexity to any workflow or agent loop, lock in three seams:
 2. **Make state frames genuinely immutable** (`tuple` + `MappingProxyType` + copy-on-entry) so failed operations cannot leave half-mutated history behind.
 3. **Encode external protocol invariants in an executable `assert_valid_*` function** — and catch `Exception`, never `BaseException`, at plugin boundaries.
 
-**Companion repo (`tag: week-01`):** [`github.com/lyncar98/production-agent-loop`](https://github.com/lyncar98/production-agent-loop)
+**Companion repo (`tag: week-01`):** [`github.com/lyncar98/production-agent-loop`](https://github.com/lyncar98/production-agent-loop) · **8-Week Roadmap:** [`docs/ROADMAP.md`](./ROADMAP.md)
 
 *Next week (`week-02`): Why `time.time()` has no business in a timeout check — and how prompt caching quietly blows past naive token budgets by `10×`.*

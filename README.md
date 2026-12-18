@@ -22,7 +22,7 @@ None of those are "prompt engineering" bugs. They are **classic systems-engineer
 
 This repository is the companion code for a weekly **1% Better Technical Skill** series. We start in **Week 1 (`week-01`)** with a clean, zero-dependency Python baseline, and every week we add **one small, transferable systems primitive** (`~40–60` lines) tagged `week-01`, `week-02`, …, `week-08` so you can `git diff` each lesson cleanly.
 
-Companion Week 1 article: [`ARTICLE.md`](./ARTICLE.md) · Full 8-week curriculum: [`docs/ROADMAP.md`](./docs/ROADMAP.md)
+Companion Week 1 article: [**The 35-Line Agent Loop Is a Lie (Week 1: Seams and the Transcript Invariant)**](./docs/week-01-seams-and-transcript-invariant.md) · Full 8-week curriculum: [`docs/ROADMAP.md`](./docs/ROADMAP.md)
 
 ---
 
